@@ -1,14 +1,6 @@
 # prad
 
 Author: heericmc  
-License: [MIT](LICENSE)  
-
-Geant4 Monte Carlo for a passive, standoff nuclear-material detection sensor concept: an
-orbital arms-control / treaty-verification imaging system that looks for the shadow a
-shielded object casts in the ambient Van Allen belt (AP9) trapped-proton flux. This is
-**not** a weapon-design, implosion, or hydrodynamic-test simulation -- no explosive,
-detonation, criticality, or weapon-internals physics appears anywhere in this codebase.
-The manuscript is at [PAPER LINK PLACEHOLDER].
 
 ## Build
 
