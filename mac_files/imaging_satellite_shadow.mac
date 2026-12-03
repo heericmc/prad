@@ -1,0 +1,6 @@
+# Satellite-target shadow run, SAMPLING=all (brute force: every candidate fired, no
+# direct/uranium split). Requires a build with SatelliteModel::kUseSatellite = true.
+# The published 10 m dataset used 2,000,000,000 events per chunk x 8 chunks (distinct
+# SEED each) = 16,000,000,000 total -- see README.md.
+/run/printProgress 100000000
+/run/beamOn 2000000000

@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gdml version="1.0" unit="mm">
+  <define>
+    <position name="origin" x="0" y="0" z="0"/>
+  </define>
+  <materials>
+    <element name="H" formula="H" Z="1">
+      <atom value="1.0079"/>
+    </element>
+    <element name="C" formula="C" Z="6">
+      <atom value="12.0107"/>
+    </element>
+    <element name="O" formula="O" Z="8">
+      <atom value="15.999"/>
+    </element>
+    <element name="Al" formula="Al" Z="13">
+      <atom value="26.9815"/>
+    </element>
+    <element name="Si" formula="Si" Z="14">
+      <atom value="28.0855"/>
+    </element>
+    <element name="Fe" formula="Fe" Z="26">
+      <atom value="55.845"/>
+    </element>
+    <element name="Ti" formula="Ti" Z="22">
+      <atom value="47.867"/>
+    </element>
+    <element name="Cu" formula="Cu" Z="29">
+      <atom value="63.546"/>
+    </element>
+    <element name="N" formula="N" Z="7">
+      <atom value="14.007"/>
+    </element>
+    <material name="Vacuum" state="gas">
+      <D value="1e-25"/>
+      <fraction n="1.0" ref="H"/>
+    </material>
+    <material name="Aluminum">
+      <D value="2.70"/>
+      <fraction n="1.0" ref="Al"/>
+    </material>
+    <material name="Kapton">
+      <D value="1.42"/>
+      <fraction n="0.6911306" ref="C"/>
+      <fraction n="0.0263625" ref="H"/>
+      <fraction n="0.0732730" ref="N"/>
+      <fraction n="0.2092339" ref="O"/>
+    </material>
+    <material name="Silicon">
+      <D value="2.33"/>
+      <fraction n="1.0" ref="Si"/>
+    </material>
+    <material name="CFRP">
+      <D value="1.60"/>
+      <fraction n="1.0" ref="C"/>
+    </material>
+    <material name="FR4_like">
+      <D value="1.85"/>
+      <fraction n="0.58321194" ref="C"/>
+      <fraction n="0.22196417" ref="O"/>
+      <fraction n="0.19482389" ref="Si"/>
+    </material>
+    <material name="LiIon_pack">
+      <D value="2.20"/>
+      <fraction n="0.26656936" ref="C"/>
+      <fraction n="0.19727054" ref="O"/>
+      <fraction n="0.41314733" ref="Fe"/>
+      <fraction n="0.00497104" ref="H"/>
+      <fraction n="0.11804174" ref="Ti"/>
+    </material>
+    <material name="StainlessSteel">
+      <D value="8.00"/>
+      <fraction n="1.0" ref="Fe"/>
+    </material>
+    <material name="Glass">
+      <D value="2.4"/>
+      <fraction n="0.467555" ref="Si"/>
+      <fraction n="0.532445" ref="O"/>
+    </material>
+    <material name="Copper">
+      <D value="8.96"/>
+      <fraction n="1.0" ref="Cu"/>
+    </material>
+    <material name="Polyethylene">
+      <D value="0.95"/>
+      <fraction n="0.855933" ref="C"/>
+      <fraction n="0.144067" ref="H"/>
+    </material>
+    <material name="Hydrazine">
+      <D value="1.0"/>
+      <fraction n="0.874310" ref="N"/>
+      <fraction n="0.125690" ref="H"/>
+    </material>
+    <material name="LYSO_Ce"> <!-- formula="(Lu1.8Y0.2)SiO5:Ce" -->
+      <D value="7.1"/>
+      <fraction n="0.713043" ref="G4_Lu"/>
+      <fraction n="0.040258" ref="G4_Y"/>
+      <fraction n="0.063586" ref="G4_Si"/>
+      <fraction n="0.181113" ref="G4_O"/>
+      <fraction n="0.001999" ref="G4_Ce"/>
+    </material>    
+  </materials>
+  <define>
+    <constant name="TextOutputOn" value="1"/>
+    <constant name="BriefOutputOn" value="1"/>
+    <constant name="VRMLvisualizationOn" value="1"/>
+    <constant name="EventsToAccumulate" value="100"/>
+  </define>
+  <define>
+    <constant name="LightProducingParticle" value="0"/>
+    <constant name="LowEnergyCutoff" value="0."/>
+    <constant name="KeepOnlyMainParticle" value="0"/>
+    <quantity name="ProductionLowLimit" type="threshold" value="100" unit="keV"/>
+  </define>
+  <define>
+    <constant name="SaveSurfaceHitTrack" value="1"/>
+    <constant name="SaveTrackInfo" value="0"/>
+    <constant name="SaveEdepositedTotalEntry" value="0"/>
+  </define>
+  <define>
+    <constant name="RandomGenSeed" value="1"/> <!-- default seed -->
+    <quantity name="BeamOffsetX" type="coordinate" value="0" unit="mm"/>
+    <quantity name="BeamOffsetY" type="coordinate" value="0" unit="mm"/>
+    <quantity name="BeamOffsetZ" type="coordinate" value="-1000" unit="mm"/>
+    <quantity name="BeamSize" type="coordinate" value="1" unit="m"/>
+    <quantity name="BeamEnergy" type="energy" value="-1" unit="MeV"/>
+    <constant name="EventsToRun" value="1000000"/>
+    <constant name="ParticleNumber" value="2212"/>
+  </define>
+  <solids>
+    <box name="WorldBox" x="10" y="10" z="10" lunit="m"/>
+    <!-- SATTELITE -->    
+    <box name="BusBox" x="800" y="600" z="400" lunit="mm"/> <!-- the body of the satellite -->
+<!--
+    <box lunit="mm" name="outer" x="800" y="600" z="400"/>  
+    <box lunit="mm" name="inner" x="796" y="596" z="398"/>    
+    <subtraction name="BusBox">
+      <first ref="outer"/>
+      <second ref="inner"/>
+      <position name="bus_pos" unit="mm" x="0" y="0" z="0"/>
+    </subtraction>
+  -->
+
+    <box name="SolarArray_L" x="1200" y="100" z="4" lunit="mm"/>
+    <box name="SolarArray_R" x="1200" y="100" z="4" lunit="mm"/>
+    <box name="MLI_top" x="800" y="600" z="0.2" lunit="mm"/>
+    <box name="ElectronicsBox" x="150" y="100" z="60" lunit="mm"/>
+    <box name="BatteryPack" x="200" y="120" z="80" lunit="mm"/>
+    <tube name="PropTankShell" rmin="0" rmax="120" z="200" deltaphi="360" aunit="deg" lunit="mm"/>
+    <tube name="PropTankFluid" rmin="0" rmax="57.5" z="196" deltaphi="360" aunit="deg" lunit="mm"/>
+    <tube name="ReactionWheel1" rmin="0" rmax="80" z="30" deltaphi="360" aunit="deg" lunit="mm"/>
+    <tube name="ReactionWheel2" rmin="0" rmax="80" z="30" deltaphi="360" aunit="deg" lunit="mm"/>
+    <box name="AntennaFeed" x="80" y="80" z="40" aunit="deg" lunit="mm"/>
+    <box name="Radiator" x="400" y="200" z="3" aunit="deg" lunit="mm"/>
+    <box name="Optics" x="150" y="150" z="30" aunit="deg" lunit="mm"/>
+
+    <box name="plate_solid" x="400" y="400" z="50" lunit="mm"/> <!-- this is the DU/FE/AL plate: 40x40x5 cm box, matches UraniumDet::kHalfX/Y/Z in DetectorConstruction.cc -->
+    <sphere name="det_plane_solid" rmin="2" rmax="2.01" deltaphi="360" deltatheta="180" aunit="deg" lunit="m"/>
+  </solids>
+
+  <define>
+    <position name="pos_bus" unit="mm" x="0" y="0" z="0"/>
+    <position name="pos_solarL" unit="mm" x="-1000" y="0" z="0"/>
+    <position name="pos_solarR" unit="mm" x="1000" y="0" z="0"/>
+    <position name="pos_mli" unit="mm" x="0" y="0" z="210"/>
+    <position name="pos_electronics" unit="mm" x="150" y="-120" z="-80"/>
+    <position name="pos_battery" unit="mm" x="-150" y="-100" z="-60"/>
+    <position name="pos_proptank" unit="mm" x="0" y="200" z="-50"/>
+    <position name="pos_proptank_fluid" unit="mm" x="0" y="0" z="0"/>
+    <position name="pos_rw1" unit="mm" x="0" y="-150" z="0"/>
+    <position name="pos_rw2" unit="mm" x="0" y="150" z="0"/>
+    <position name="pos_optics" unit="mm" x="200" y="0" z="80"/>
+    <position name="pos_radiator" unit="mm" x="-350" y="0" z="10"/>
+    <position name="pos_antenna" unit="mm" x="0" y="0" z="150"/>
+  </define>
+
+  <structure>
+    <volume name="ElectronicsLog">
+      <materialref ref="FR4_like"/>
+      <solidref ref="ElectronicsBox"/>
+    </volume>
+    <volume name="BatteryLog">
+      <materialref ref="LiIon_pack"/>
+      <solidref ref="BatteryPack"/>
+    </volume>
+    <volume name="PropTankLog">
+      <materialref ref="StainlessSteel"/>
+      <solidref ref="PropTankShell"/>
+    </volume>
+    <volume name="PropTankFluidLog">
+      <materialref ref="Hydrazine"/>
+      <solidref ref="PropTankFluid"/>
+    </volume>
+    <volume name="ReactionWheelLog1">
+      <materialref ref="StainlessSteel"/>
+      <solidref ref="ReactionWheel1"/>
+    </volume>
+    <volume name="ReactionWheelLog2">
+      <materialref ref="StainlessSteel"/>
+      <solidref ref="ReactionWheel2"/>
+    </volume>
+    <volume name="AntennaFeedLog">
+      <materialref ref="Copper"/>
+      <solidref ref="AntennaFeed"/>
+    </volume>
+    <volume name="RadiatorLog">
+      <materialref ref="Aluminum"/>
+      <solidref ref="Radiator"/>
+    </volume>
+    <volume name="OpticsLog">
+      <materialref ref="Glass"/>
+      <solidref ref="Optics"/>
+    </volume>
+    <volume name="SolarArrayLLog">
+      <materialref ref="Silicon"/>
+      <solidref ref="SolarArray_L"/>
+    </volume>
+    <volume name="SolarArrayRLog">
+      <materialref ref="Silicon"/>
+      <solidref ref="SolarArray_R"/>
+    </volume>
+    <volume name="MLILog">
+      <materialref ref="CFRP"/>
+      <solidref ref="MLI_top"/>
+    </volume>
+    <!-- the horizontal detection plane -->
+    <volume name="det_plane_log">
+      <materialref ref="Vacuum"/> <!-- G4_PLASTIC_SC_VINYLTOLUENE , but we just need a tally surface-->
+      <solidref ref="det_plane_solid"/>
+    </volume>
+    <volume name="plate_log">
+      <materialref ref="G4_U"/>
+      <solidref ref="plate_solid"/>
+    </volume>
+
+
+
+    <volume name="BusLog"> <!-- satellite bus, without the solar pannels and MLI -->
+      <materialref ref="Vacuum"/>
+      <solidref ref="BusBox"/>
+      <physvol name="plate_phys">
+        <volumeref ref="plate_log"/>
+        <position name="plate_phys_pos" unit="cm" x="0" y="0" z="-15"/>
+      </physvol>
+      <physvol>
+        <volumeref ref="ElectronicsLog"/>
+        <positionref ref="pos_electronics"/>
+      </physvol>
+      <physvol>
+        <volumeref ref="BatteryLog"/>
+        <positionref ref="pos_battery"/>
+      </physvol>
+      <physvol>
+        <volumeref ref="PropTankFluidLog"/>
+        <positionref ref="pos_proptank_fluid"/>
+      </physvol>
+      <physvol>
+        <volumeref ref="ReactionWheelLog1"/>
+        <positionref ref="pos_rw1"/>
+      </physvol>
+      <physvol>
+        <volumeref ref="ReactionWheelLog2"/>
+        <positionref ref="pos_rw2"/>
+      </physvol>
+      <physvol>
+        <volumeref ref="OpticsLog"/>
+        <positionref ref="pos_optics"/>
+      </physvol>
+      <physvol>
+        <volumeref ref="RadiatorLog"/> <!-- this is sticking out, ignore for now -->
+        <positionref ref="pos_radiator"/>
+      </physvol>
+      <physvol>
+        <volumeref ref="AntennaFeedLog"/>
+        <positionref ref="pos_antenna"/>
+      </physvol>
+    </volume>
+
+    <volume name="WorldLog">
+      <materialref ref="Vacuum"/>
+      <solidref ref="WorldBox"/>
+      <physvol>
+        <volumeref ref="BusLog"/>
+        <positionref ref="pos_bus"/>
+      </physvol>
+      <physvol>
+        <volumeref ref="SolarArrayLLog"/>
+        <positionref ref="pos_solarL"/>
+      </physvol>
+      <physvol>
+        <volumeref ref="SolarArrayRLog"/>
+        <positionref ref="pos_solarR"/>
+      </physvol>
+      <physvol>
+        <volumeref ref="MLILog"/>
+        <positionref ref="pos_mli"/>
+      </physvol>
+
+      <physvol name="det_phys"> <!-- detector -->
+        <volumeref ref="det_plane_log"/>
+        <position name="det_phys3_pos" unit="m" x="0" y="0" z="0"/>
+      </physvol>
+
+   </volume>
+  </structure>
+
+  <setup name="Default" version="1.0">
+    <world ref="WorldLog"/>
+  </setup>
+</gdml>

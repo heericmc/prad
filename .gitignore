@@ -1,0 +1,9 @@
+# Build output (compiled locally, not shipped)
+/build/
+/build*/
+
+# Simulation output (regenerated, not source)
+imaging_shadow*.csv
+imaging_open*.csv
+beam_sample_*.csv
+wall_hits_*.csv

@@ -1,0 +1,6 @@
+# Shadow run (target present). Run twice against the same standoff build:
+#   SAMPLING=direct  -> the direct (non-target) part of the shadow measurement
+#   SAMPLING=uranium -> the target-scatter part of the shadow measurement
+# See README.md for /run/beamOn sizing per standoff and how to merge the two parts.
+/run/printProgress 1000000
+/run/beamOn 1000000
