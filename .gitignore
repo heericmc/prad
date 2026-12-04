@@ -7,3 +7,9 @@ imaging_shadow*.csv
 imaging_open*.csv
 beam_sample_*.csv
 wall_hits_*.csv
+
+# MATLAB analysis: figure output and local data
+analysis/output/
+/data/
+*.mat
+*.asv
